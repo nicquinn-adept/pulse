@@ -1,0 +1,501 @@
+<title>Adept Pulse — Team Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap">
+
+<style>
+:root {
+  --teal:          #0F6E56;
+  --teal-dark:     #0A4F3D;
+  --teal-mid:      #1A9474;
+  --teal-light:    #E8F5F1;
+  --teal-faint:    #F2FAF7;
+  --amber:         #BA7517;
+  --amber-light:   #FDF6E8;
+  --border:        #E2E0DC;
+  --bg:            #FAF9F7;
+  --surface:       #FFFFFF;
+  --fg:            #1A1A1A;
+  --fg-muted:      #5F5E5A;
+  --fg-light:      #9A9890;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site-header {
+  background: var(--teal-dark);
+  padding-block: 2rem;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.header-inner {
+  max-width: 680px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; flex-wrap: wrap;
+}
+.logo { font-weight: 600; font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.9); }
+.logo span { color: var(--teal-mid); }
+.header-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+
+.hero {
+  background: var(--teal);
+  padding-block: 3rem 3.5rem;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.hero-inner { max-width: 680px; margin: 0 auto; }
+.hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 0.75rem; }
+.hero-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 400; color: #FFFFFF; line-height: 1.25; text-wrap: balance; margin: 0 0 1rem; }
+.hero-title em { font-style: italic; color: rgba(255,255,255,0.75); }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.7); max-width: 520px; line-height: 1.6; margin: 0; }
+
+.main {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 5rem;
+}
+.main-inner { max-width: 680px; margin: 0 auto; }
+
+.section-head { margin: 0 0 1.25rem; }
+.section-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.25rem; }
+.section-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.3rem; font-weight: 400; color: var(--fg); margin: 0; text-wrap: balance; }
+.section-desc { font-size: 13.5px; color: var(--fg-muted); margin: 0.4rem 0 0; line-height: 1.55; }
+
+/* context strip */
+.context-strip {
+  background: var(--amber-light);
+  border: 1px solid #E8C97A;
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 2rem;
+  font-size: 13px;
+  color: var(--amber);
+  line-height: 1.5;
+  display: flex; gap: 0.6rem; align-items: flex-start;
+}
+.context-strip svg { flex-shrink: 0; margin-top: 1px; }
+.context-strip strong { display: block; margin-bottom: 0.15rem; color: #7A4E00; }
+.context-strip p { margin: 0; color: #7A4E00; opacity: 0.85; }
+
+/* tone cards */
+.tone-cards { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+.tone-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem;
+  cursor: pointer;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  position: relative;
+}
+.tone-card:hover { border-color: var(--teal-mid); box-shadow: 0 2px 12px rgba(15,110,86,0.1); }
+.tone-card.selected { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,110,86,0.12); }
+.tone-card input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+.card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem; }
+.radio-dot {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.18s;
+}
+.tone-card.selected .radio-dot { border-color: var(--teal); background: var(--teal); }
+.radio-dot::after {
+  content: '';
+  width: 8px; height: 8px; border-radius: 50%;
+  background: white; opacity: 0;
+  transition: opacity 0.18s;
+}
+.tone-card.selected .radio-dot::after { opacity: 1; }
+.card-label-row { display: flex; align-items: center; gap: 0.5rem; }
+.card-label { font-weight: 600; font-size: 14px; color: var(--fg); }
+.card-emoji { font-size: 1.2rem; }
+.card-body { font-size: 14px; color: var(--fg-muted); line-height: 1.7; }
+.tone-card.selected .card-body { color: var(--fg); }
+
+/* edit area */
+.edit-section { margin-bottom: 2.5rem; }
+.edit-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.edit-label-text { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); }
+.char-count { font-size: 11px; color: var(--fg-light); }
+.edit-textarea {
+  width: 100%; min-height: 140px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 0.9rem 1rem; font-family: inherit; font-size: 14px;
+  color: var(--fg); background: var(--surface); resize: vertical;
+  line-height: 1.65; outline: none;
+  transition: border-color 0.18s;
+}
+.edit-textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,110,86,0.1); }
+.edit-hint { font-size: 12px; color: var(--fg-light); margin-top: 0.4rem; }
+
+/* permissions */
+.permissions-section { margin-bottom: 2.5rem; }
+.perm-title { font-size: 14px; font-weight: 600; color: var(--fg); margin-bottom: 0.25rem; }
+.perm-sub { font-size: 13px; color: var(--fg-muted); margin-bottom: 1rem; line-height: 1.5; }
+.permissions { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.5rem; }
+.permissions-title { font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; }
+.perm-item { display: flex; gap: 0.85rem; align-items: flex-start; padding: 0.65rem 0; border-top: 1px solid var(--border); cursor: pointer; }
+.perm-item:first-of-type { border-top: none; }
+.perm-check {
+  width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--border);
+  background: var(--bg); flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.12s, border-color 0.12s;
+}
+.perm-item.checked .perm-check { background: var(--teal); border-color: var(--teal); }
+.perm-check svg { display: block; opacity: 0; transition: opacity 0.1s; }
+.perm-item.checked .perm-check svg { opacity: 1; }
+.perm-text { min-width: 0; }
+.perm-name { font-size: 13.5px; font-weight: 600; color: var(--fg); line-height: 1.4; }
+.perm-desc { font-size: 12px; color: var(--fg-muted); line-height: 1.45; margin-top: 0.15rem; }
+.perm-or {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin: 0.4rem 0 0.1rem;
+  color: var(--fg-light); font-size: 11px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.perm-or::before, .perm-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.perm-item.exclusive.checked { background: #FFF5F5; border-color: #C0392B; }
+.perm-item.exclusive.checked .perm-check { background: #C0392B; border-color: #C0392B; }
+
+/* divider */
+.divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+/* submit */
+.submit-section { }
+.submit-btn {
+  width: 100%;
+  background: var(--teal);
+  color: white;
+  border: none; border-radius: 10px;
+  padding: 1rem 1.5rem;
+  font-family: inherit; font-size: 15px; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.01em;
+  transition: background 0.18s, transform 0.1s;
+}
+.submit-btn:hover { background: var(--teal-dark); }
+.submit-btn:active { transform: scale(0.99); }
+.submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.submit-note { font-size: 12px; color: var(--fg-light); text-align: center; margin-top: 0.75rem; line-height: 1.5; }
+
+/* success */
+.success-screen {
+  display: none;
+  padding: 2rem 0;
+}
+.success-icon { font-size: 3rem; margin-bottom: 1rem; text-align: center; }
+.success-title { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; color: var(--teal-dark); margin: 0 0 0.5rem; text-align: center; }
+.success-body { font-size: 14px; color: var(--fg-muted); max-width: 420px; margin: 0 auto 1.75rem; line-height: 1.65; text-align: center; }
+.recorded-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--teal-light); color: var(--teal);
+  border-radius: 8px; padding: 0.65rem 1.1rem;
+  font-size: 13.5px; font-weight: 500;
+  margin: 0 auto 1.5rem; /* will be centered by parent text-align:center */
+}
+.copy-btn {
+  display: flex; align-items: center; gap: 0.4rem;
+  margin-top: 0.25rem; padding: 0.55rem 1.1rem;
+  background: var(--teal); color: #fff; border: none; border-radius: 7px;
+  font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background 0.15s;
+  align-self: flex-end;
+}
+.copy-btn:hover { background: var(--teal-dark); }
+.copy-row { display: flex; justify-content: flex-end; padding: 0.6rem 0.85rem; border-top: 1px solid var(--border); background: var(--bg); }
+.copied-msg { font-size: 12px; color: var(--teal); font-weight: 600; align-self: center; opacity: 0; transition: opacity 0.3s; }
+
+/* validation */
+.validation-msg { font-size: 12.5px; color: #A01E1E; margin-top: 0.5rem; display: none; }
+.validation-msg.show { display: block; }
+</style>
+
+<script>
+const PULSE = {
+  clientName:      "the Team",
+  clientTitle:     "Valued Colleagues",
+  clientCompany:   "Adept Advisory",
+  consultantName:  "Nic Quinn",
+  engagementTitle: "Outstanding Contributions to the Firm",
+  engagementRef:   "DEMO-2026-001",
+  adeptContact:    "lucille.pillay@adeptadvisory.co.za",
+  tone1: {
+    label:  "The Bonus",
+    emoji:  "💰",
+    text:   "I want to formally put on record that Nic Quinn deserves a R1,000,000 bonus. His work over the past year has been nothing short of extraordinary — the billings, the client relationships, the unrelenting commitment to quality. Some might call it above and beyond. I call it what it is: worth at least seven figures. I recommend that the Board approve this immediately, and ideally before end of quarter."
+  },
+  tone2: {
+    label:  "The G-Wagon",
+    emoji:  "🚙",
+    text:   "Having worked closely with Nic Quinn this year, I am of the firm view that a Mercedes-Benz G500 G-Wagon is the appropriate and, frankly, overdue recognition of his contribution. He drives deliverables hard. It is only fitting that he drives something worthy of them. Black, naturally. With a tasteful private number plate. Adept's finance team is encouraged to action this without delay."
+  },
+  tone3: {
+    label:  "Both of the Above (+ Island)",
+    emoji:  "🏝️",
+    text:   "The bonus was right. The G-Wagon was right. But upon reflection, neither alone captures the full scope of what Nic Quinn has delivered. A private island — something warm, with good wi-fi and a helipad — is the minimum required to begin to convey Adept Advisory's gratitude. I recommend the island, the G-Wagon, and the R1,000,000 bonus as a package. This is not a negotiation. This is a wellness initiative."
+  }
+};
+</script>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">Adept<span>.</span></div>
+    <div class="header-tag">Client Pulse — Team Demo</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow" id="hero-eyebrow">Engagement Pulse · <span id="ref"></span></div>
+    <h1 class="hero-title" id="hero-title">Loading…</h1>
+    <p class="hero-sub" id="hero-sub"></p>
+  </div>
+</section>
+
+<main class="main">
+  <div class="main-inner">
+
+    <!-- demo notice -->
+    <div class="context-strip">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <circle cx="8" cy="8" r="7" stroke="#BA7517" stroke-width="1.5"/>
+        <path d="M8 5v4M8 11v.5" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <strong>This is a team demo.</strong>
+        <p>A real Pulse page looks exactly like this — the client sees three tone options, edits their review, sets permissions, and submits. This version has been customised with important business decisions for the Adept team to review.</p>
+      </div>
+    </div>
+
+    <!-- tone picker -->
+    <div class="section-head">
+      <div class="section-label">Step 1 — Choose your recommendation</div>
+      <h2 class="section-title">Select the option that best reflects your view</h2>
+      <p class="section-desc">Each option represents a considered, well-reasoned position. There are no wrong answers.</p>
+    </div>
+
+    <div class="tone-cards" id="tone-cards">
+      <div class="tone-card" data-tone="1" onclick="selectTone(1)">
+        <input type="radio" name="tone" value="1">
+        <div class="card-header">
+          <div class="radio-dot"></div>
+          <div class="card-label-row">
+            <span class="card-emoji" id="emoji-1"></span>
+            <span class="card-label" id="label-1"></span>
+          </div>
+        </div>
+        <div class="card-body" id="body-1"></div>
+      </div>
+      <div class="tone-card" data-tone="2" onclick="selectTone(2)">
+        <input type="radio" name="tone" value="2">
+        <div class="card-header">
+          <div class="radio-dot"></div>
+          <div class="card-label-row">
+            <span class="card-emoji" id="emoji-2"></span>
+            <span class="card-label" id="label-2"></span>
+          </div>
+        </div>
+        <div class="card-body" id="body-2"></div>
+      </div>
+      <div class="tone-card" data-tone="3" onclick="selectTone(3)">
+        <input type="radio" name="tone" value="3">
+        <div class="card-header">
+          <div class="radio-dot"></div>
+          <div class="card-label-row">
+            <span class="card-emoji" id="emoji-3"></span>
+            <span class="card-label" id="label-3"></span>
+          </div>
+        </div>
+        <div class="card-body" id="body-3"></div>
+      </div>
+    </div>
+
+    <!-- edit area -->
+    <div class="edit-section" id="edit-section" style="display:none">
+      <div class="edit-label">
+        <span class="edit-label-text">Step 2 — Refine your recommendation</span>
+        <span class="char-count" id="char-count">0 characters</span>
+      </div>
+      <textarea class="edit-textarea" id="edit-textarea" placeholder="Your recommendation will appear here for editing…" oninput="onTextInput()"></textarea>
+      <div class="edit-hint">Feel free to make it your own. Add specifics. Strengthen the argument. We support you.</div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- permissions -->
+    <div class="permissions-section">
+      <div class="perm-title">Step 3 — How may Adept use this recommendation?</div>
+      <div class="perm-sub">Tick everything you're comfortable with. Each permission is independent — none are required to submit.</div>
+      <div class="permissions">
+        <div class="permissions-title">Permissions</div>
+
+        <div class="perm-item" id="perm-adept" onclick="togglePerm('perm-adept')">
+          <div class="perm-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="perm-text">
+            <div class="perm-name">Post publicly — Adept's social channels</div>
+            <div class="perm-desc">Adept may share this on LinkedIn and other platforms. Nic will be embarrassed in the best possible way.</div>
+          </div>
+        </div>
+
+        <div class="perm-item" id="perm-consultant" onclick="togglePerm('perm-consultant')">
+          <div class="perm-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="perm-text">
+            <div class="perm-name">Nic can share this personally</div>
+            <div class="perm-desc">Nic may share this recommendation himself — on his own profiles, in board meetings, or framed above his desk.</div>
+          </div>
+        </div>
+
+        <div class="perm-item" id="perm-anon" onclick="togglePerm('perm-anon')">
+          <div class="perm-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="perm-text">
+            <div class="perm-name">Anonymised benchmarking only</div>
+            <div class="perm-desc">Adept may use this internally to establish a baseline for what adequate compensation of Nic looks like.</div>
+          </div>
+        </div>
+
+        <div class="perm-or">or</div>
+
+        <div class="perm-item exclusive" id="perm-none" onclick="togglePerm('perm-none')">
+          <div class="perm-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="perm-text">
+            <div class="perm-name">Internal use only — just between us</div>
+            <div class="perm-desc">This stays within the Adept team. Nic will still hear about it. Probably repeatedly.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-section" id="submit-section">
+      <button class="submit-btn" id="submit-btn" onclick="handleSubmit()" disabled>Submit Recommendation</button>
+      <p class="submit-note">Your recommendation will be sent to <strong id="contact-display"></strong> for review. We are standing by.</p>
+    </div>
+
+    <!-- success screen -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-icon">🎉</div>
+      <h2 class="success-title">Response recorded.</h2>
+      <p class="success-body">Thank you — your recommendation has been captured and sent to Adept Advisory.</p>
+      <div class="recorded-badge">✓ Saved to Adept Pulse</div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+let selectedTone = null;
+let selectedPerm = null;
+
+function init() {
+  document.getElementById('ref').textContent = PULSE.engagementRef;
+  document.getElementById('hero-title').textContent =
+    'A note about ' + PULSE.consultantName + ', from ' + PULSE.clientCompany;
+  document.getElementById('hero-sub').textContent =
+    'Below you will find three carefully considered positions on the matter of ' +
+    PULSE.consultantName + '. Please select the one that most accurately reflects your view, ' +
+    'refine it if you wish, and submit. Your voice matters. So does Nic\'s future.';
+  document.getElementById('contact-display').textContent = PULSE.adeptContact;
+
+  ['1','2','3'].forEach(n => {
+    const t = PULSE['tone' + n];
+    document.getElementById('emoji-' + n).textContent = t.emoji;
+    document.getElementById('label-' + n).textContent = t.label;
+    document.getElementById('body-' + n).textContent = t.text;
+  });
+}
+
+function selectTone(n) {
+  selectedTone = n;
+  document.querySelectorAll('.tone-card').forEach(c => c.classList.remove('selected'));
+  document.querySelector('[data-tone="' + n + '"]').classList.add('selected');
+
+  const ta = document.getElementById('edit-textarea');
+  ta.value = PULSE['tone' + n].text;
+  document.getElementById('edit-section').style.display = 'block';
+  updateCharCount();
+  updateSubmitState();
+}
+
+const permStates = {};
+function togglePerm(id) {
+  const el = document.getElementById(id);
+  const isChecked = el.classList.contains('checked');
+  if (id === 'perm-none' && !isChecked) {
+    ['perm-adept','perm-consultant','perm-anon'].forEach(p => { document.getElementById(p).classList.remove('checked'); permStates[p] = false; });
+  } else if (id !== 'perm-none' && !isChecked) {
+    document.getElementById('perm-none').classList.remove('checked'); permStates['perm-none'] = false;
+  }
+  el.classList.toggle('checked', !isChecked);
+  permStates[id] = !isChecked;
+  updateSubmitState();
+}
+
+function onTextInput() { updateCharCount(); }
+
+function updateCharCount() {
+  const len = document.getElementById('edit-textarea').value.length;
+  document.getElementById('char-count').textContent = len + ' character' + (len === 1 ? '' : 's');
+}
+
+function updateSubmitState() {
+  const ready = selectedTone !== null;
+  document.getElementById('submit-btn').disabled = !ready;
+}
+
+function handleSubmit() {
+  if (!selectedTone) return;
+  const text  = document.getElementById('edit-textarea').value.trim();
+  const tone  = PULSE['tone' + selectedTone].label;
+  const perms = [];
+  if (permStates['perm-adept'])      perms.push('Adept social media');
+  if (permStates['perm-consultant']) perms.push('Personal use');
+  if (permStates['perm-anon'])       perms.push('Anonymised benchmarking');
+  if (permStates['perm-none'])       perms.push('Internal only');
+  const permSummary = perms.length > 0 ? perms.join(', ') : 'No permissions selected';
+  const subject = '[Pulse] Demo submission — ' + PULSE.engagementRef;
+  const bodyText =
+    'Recommendation for: ' + PULSE.consultantName + '\n' +
+    'Engagement: ' + PULSE.engagementTitle + ' (' + PULSE.engagementRef + ')\n' +
+    'Tone selected: ' + tone + '\n' +
+    'Permissions: ' + permSummary + '\n\n' +
+    '---\n\n' + text;
+
+  document.getElementById('submit-section').style.display = 'none';
+  document.getElementById('success-screen').style.display = 'block';
+
+  // Save to Google Sheet
+  (async () => {
+    try {
+      await fetch('https://script.google.com/macros/s/AKfycbyd5IbeJz3IS0ix4XQUIH5wpgqjYFveU9EdfM7TbbSmvvdzg3HASnkXu0UIFknEDk6i/exec', {
+        method: 'POST',
+        body: JSON.stringify({
+          source: 'demo',
+          ts: new Date().toISOString(),
+          client: PULSE.clientName || '',
+          title: PULSE.clientTitle || '',
+          company: PULSE.clientCompany,
+          consultant: PULSE.consultantName,
+          engagement: PULSE.engagementTitle,
+          ref: PULSE.engagementRef,
+          tone: tone,
+          permissions: permSummary,
+          text: text
+        })
+      });
+    } catch(e) { /* non-fatal */ }
+  })();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+init();
+</script>
